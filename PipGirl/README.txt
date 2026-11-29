@@ -1,0 +1,21 @@
+Pip-Girl 3000 MK IV V0.6 — diagnostics and graphics optimization
+Base: working V0.5 archive. Open PipGirl.ino in Arduino IDE; keep the other headers in the same folder.
+Libraries: TFT_eSPI and XPT2046_Touchscreen. ESP32 Arduino core 2.x or 3.x as before.
+Keep your working ILI9341 TFT_eSPI configuration. Display inversion=true; touch endpoints, pins, audio, theme names and Preferences namespace unchanged.
+
+DATA > DIAGNOSTICS (previous from QUESTS or next from SETTINGS): live refresh every second, changed values only.
+CPU clock is frequency, not utilization. Heap/minimum/largest block are live ESP32 allocator readings. APP FLASH USED is sketch size/running app partition size, not entire flash usage. ART BUFFER reports pixel payload only, excluding object/allocator overhead. LAST ART DRAW is the most recent status mascot render plus cropped LCD transfer time, not display FPS. GPS and DFPlayer are NOT ENABLED; no hardware detection or pin allocation in this release.
+
+Graphics: original 4-bit flash masks and condensed font retained. Shared 150x150 sprite, 16-bit preferred, 8-bit fallback. Previous 320x150 16-bit payload was 96000 bytes; new is 45000 bytes. Status updates only when animation state changes; 100x150 crop, independent health highlights. Font and direct bitmap LCD writes batched. No new artwork or new hardware drivers. Radio remains simulated.
+
+Test: startup, status blink/bob and all health bars, SPECIAL/perks, inventory previews, map, radio, themes, scanlines, touch, audio and settings persistence. Check diagnostics heap/min/largest block and last art draw. Compare V0.5 if needed. Archive/source reviewed, not compiled in Arduino IDE or tested on hardware.
+
+V0.6.1 changes: Amber replaces Rose Pink at index 1; four presets plus Custom RGB. DATA > CUSTOM RGB: tap minus/plus for each channel, reset row restores original pink. Editing selects and saves Custom RGB. Pure RGB swatches help identify channel-order issues; no TFT configuration changed. Status mascot reacts to a tap with a stylized wink, and periodically switches to existing illustrated thumbs-up/flex poses. Existing artwork preserved; SPECIAL previews add distinct emblems, not seven independently drawn poses. Diagnostic WARN/LOW/SLOW indicators use project thresholds. No extra sprite allocation, no hardware pin changes. Inventory remains the V0.6 artwork. No full frame-by-frame animation or new independent perk art in this build. Not compiled or hardware tested.
+
+V0.6.2: Custom RGB defaults and reset are 255/24/60; existing saved channel values retained. Adjustment step 4 (RGB565 display quantization still applies). Status always uses standing GirlMask; subtle bob, blink, short tap wink and occasional double blink or wink, no portrait swaps or external facial accent lines. SPECIAL/perk poses unchanged. No new buffers, assets, libraries or pins. Not compiled or hardware tested.
+
+V0.6.3: All status gestures derived from original standing mask. 17 additional 4-bit flash frames (107423 bytes raw pixel payload), same 89x142 canvas, same shared sprite. Subtle breathing, head tilt, weight shift, wave, outward arm stretch and hands-on-hips gesture. Tap winks then waves; idle gestures every 18–32 seconds while status is active (may trigger immediately upon returning). Offline mesh and articulated cutout transformations, not independently hand-drawn animation; small joint seams or edge clipping may be visible. No new hardware dependencies, unchanged theme preferences and RGB increment. No Arduino toolchain available; not compiled or hardware tested.
+
+V0.6.4: Centered versioned footer and updated startup version. Raised wave forearm with three wrist angles, fixed elbow/torso, two additional 4-bit frames (12638 bytes). No extra sprite allocation. Offline bitmap deformation; not compiled or hardware tested.
+
+V0.6.5: Boot screen persists approximately 8.2 seconds of active time (1.2s intro, three 1s inter-check gaps, 4s completed hold). Tap anywhere to pause/resume, debounced 40ms, no timeout while paused. Audio stops on pause. Boot finishes only after release. Timing constants BOOT_INTRO_MS, BOOT_STEP_MS, BOOT_FINAL_MS. Footer and startup version updated. No new graphics buffers or dependencies. Not compiled or hardware tested.
